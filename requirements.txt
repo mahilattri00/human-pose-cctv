@@ -1,0 +1,18 @@
+# Core Web Server
+fastapi>=0.110.0
+uvicorn>=0.28.0
+pydantic>=2.6.0
+python-multipart>=0.0.9
+
+# Computer Vision & Movement Analysis (Optional for Demo Mode / Required for Real AI Mode)
+numpy>=1.26.0
+opencv-python-headless>=4.9.0
+
+# Future Pose AI Model Dependencies (Uncomment when deploying YOLO-Pose)
+# torch>=2.2.0
+# torchvision>=0.17.0
+# ultralytics>=8.1.0
+
+# Notifications
+requests>=2.31.0
+python-dotenv>=1.0.1

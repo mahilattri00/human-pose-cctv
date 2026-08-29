@@ -1,0 +1,169 @@
+{
+  "version": "1.0.0",
+  "name": "HUMANSENSE AI Demo Event Matrix",
+  "cameras": {
+    "camera_01": {
+      "id": "camera_01",
+      "name": "CCTV CAMERA 01 — Main Hallway Corridor",
+      "location": "Sector 4 - Ground Floor West",
+      "fps": 30,
+      "duration": 45,
+      "resolution": "1920x1080",
+      "peopleCount": 3,
+      "people": [
+        {
+          "id": 1,
+          "label": "PERSON 01",
+          "color": "#10b981",
+          "role": "Pedestrian",
+          "initialPos": { "x": 0.22, "y": 0.35, "w": 0.12, "h": 0.45 }
+        },
+        {
+          "id": 2,
+          "label": "PERSON 02",
+          "color": "#ef4444",
+          "role": "Subject of Interest",
+          "initialPos": { "x": 0.52, "y": 0.30, "w": 0.13, "h": 0.48 }
+        },
+        {
+          "id": 3,
+          "label": "PERSON 03",
+          "color": "#10b981",
+          "role": "Pedestrian",
+          "initialPos": { "x": 0.78, "y": 0.38, "w": 0.11, "h": 0.42 }
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-c1-01",
+          "start": 0.0,
+          "end": 8.0,
+          "type": "normal",
+          "personId": 2,
+          "label": "Normal Movement",
+          "description": "Person 02 walking at regular pace (1.2 m/s). Baseline motion.",
+          "movementScore": 28,
+          "severity": "safe"
+        },
+        {
+          "id": "evt-c1-02",
+          "start": 8.0,
+          "end": 14.0,
+          "type": "active",
+          "personId": 2,
+          "label": "Active Movement",
+          "description": "Person 02 accelerating pace, rapid posture adjustment (2.4 m/s).",
+          "movementScore": 62,
+          "severity": "warning"
+        },
+        {
+          "id": "evt-c1-03",
+          "start": 14.0,
+          "end": 19.5,
+          "type": "rapid_movement",
+          "personId": 2,
+          "label": "Rapid Movement Detected",
+          "description": "High-velocity sudden directional shift / running detected on Person 02 (4.8 m/s).",
+          "movementScore": 94,
+          "severity": "alert"
+        },
+        {
+          "id": "evt-c1-04",
+          "start": 19.5,
+          "end": 45.0,
+          "type": "normal",
+          "personId": 2,
+          "label": "Normal Movement",
+          "description": "Motion normalized. Subject returned to standard pedestrian velocity.",
+          "movementScore": 22,
+          "severity": "safe"
+        }
+      ]
+    },
+    "camera_02": {
+      "id": "camera_02",
+      "name": "CCTV CAMERA 02 — Perimeter Security Gate",
+      "location": "North Gate Access Checkpoint",
+      "fps": 30,
+      "duration": 50,
+      "resolution": "1920x1080",
+      "peopleCount": 4,
+      "people": [
+        {
+          "id": 1,
+          "label": "PERSON 01",
+          "color": "#10b981",
+          "role": "Security Personnel",
+          "initialPos": { "x": 0.15, "y": 0.40, "w": 0.11, "h": 0.44 }
+        },
+        {
+          "id": 2,
+          "label": "PERSON 02",
+          "color": "#10b981",
+          "role": "Staff",
+          "initialPos": { "x": 0.38, "y": 0.42, "w": 0.10, "h": 0.40 }
+        },
+        {
+          "id": 3,
+          "label": "PERSON 03",
+          "color": "#10b981",
+          "role": "Visitor",
+          "initialPos": { "x": 0.60, "y": 0.36, "w": 0.12, "h": 0.46 }
+        },
+        {
+          "id": 4,
+          "label": "PERSON 04",
+          "color": "#ef4444",
+          "role": "Subject of Interest",
+          "initialPos": { "x": 0.82, "y": 0.32, "w": 0.13, "h": 0.50 }
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-c2-01",
+          "start": 0.0,
+          "end": 10.0,
+          "type": "stationary",
+          "personId": 4,
+          "label": "Stationary / Loitering",
+          "description": "Person 04 stationary near perimeter threshold.",
+          "movementScore": 12,
+          "severity": "safe"
+        },
+        {
+          "id": "evt-c2-02",
+          "start": 10.0,
+          "end": 16.0,
+          "type": "active",
+          "personId": 4,
+          "label": "Active Movement",
+          "description": "Person 04 sudden approach toward perimeter gate (2.8 m/s).",
+          "movementScore": 58,
+          "severity": "warning"
+        },
+        {
+          "id": "evt-c2-03",
+          "start": 16.0,
+          "end": 22.0,
+          "type": "rapid_movement",
+          "personId": 4,
+          "label": "Rapid Movement Detected",
+          "description": "High-velocity surge / rapid crossing detected across security threshold (5.2 m/s).",
+          "movementScore": 96,
+          "severity": "alert"
+        },
+        {
+          "id": "evt-c2-04",
+          "start": 22.0,
+          "end": 50.0,
+          "type": "normal",
+          "personId": 4,
+          "label": "Normal Movement",
+          "description": "Velocity stabilized. Movement restored to standard baseline.",
+          "movementScore": 25,
+          "severity": "safe"
+        }
+      ]
+    }
+  }
+}
